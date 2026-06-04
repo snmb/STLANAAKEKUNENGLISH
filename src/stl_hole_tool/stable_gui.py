@@ -70,7 +70,7 @@ class BooleanWorker(QObject):
 class StableMainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("STL穴あけくん Stable 0.0.3")
+        self.setWindowTitle("STLANAAKEKUN Stable 0.0.3 English")
         self.resize(1280, 820)
         self.mesh = None
         self.current_path: Path | None = None
@@ -102,11 +102,11 @@ class StableMainWindow(QMainWindow):
     def _build_menu(self) -> None:
         toolbar = self.addToolBar("main")
         toolbar.setMovable(False)
-        open_action = QAction("開く", self)
+        open_action = QAction("Open", self)
         open_action.triggered.connect(self.open_file)
-        save_action = QAction("保存", self)
+        save_action = QAction("Save", self)
         save_action.triggered.connect(self.save_file)
-        fit_action = QAction("フィット", self)
+        fit_action = QAction("Fit", self)
         fit_action.triggered.connect(lambda: self._js("fitView", {}))
         undo_action = QAction("Undo", self)
         undo_action.triggered.connect(self.undo)
@@ -120,47 +120,47 @@ class StableMainWindow(QMainWindow):
         panel = QWidget()
         outer = QVBoxLayout(panel)
         open_row = QHBoxLayout()
-        open_button = QPushButton("開く")
+        open_button = QPushButton("Open")
         open_button.clicked.connect(self.open_file)
-        save_button = QPushButton("名前を付けて保存")
+        save_button = QPushButton("Save As")
         save_button.clicked.connect(self.save_file)
         open_row.addWidget(open_button)
         open_row.addWidget(save_button)
         outer.addLayout(open_row)
 
-        self.info_label = QLabel("STLを開いてください。")
+        self.info_label = QLabel("Open an STL file.")
         self.info_label.setWordWrap(True)
         outer.addWidget(self.info_label)
 
         form = QFormLayout()
         self.hole_type = QComboBox()
-        self.hole_type.addItem("丸穴", "round")
-        self.hole_type.addItem("六角ナットポケット", "hex-nut")
-        self.hole_type.addItem("メートルねじ穴", "metric-thread")
-        self.hole_type.addItem("マグネットポケット", "magnet")
+        self.hole_type.addItem("Round Hole", "round")
+        self.hole_type.addItem("Hex Nut Pocket", "hex-nut")
+        self.hole_type.addItem("Metric Thread Hole", "metric-thread")
+        self.hole_type.addItem("Magnet Pocket", "magnet")
         self.hole_type.currentIndexChanged.connect(self._update_controls)
-        form.addRow("穴タイプ", self.hole_type)
+        form.addRow("Hole Type", self.hole_type)
 
         self.size_combo = QComboBox()
         for size in stable_engine.THREADS_MM:
             self.size_combo.addItem(size, size)
         self.size_combo.setCurrentText("M3")
         self.size_combo.currentIndexChanged.connect(self._sync_metric_defaults)
-        form.addRow("サイズ", self.size_combo)
+        form.addRow("Size", self.size_combo)
 
         self.diameter_spin = QDoubleSpinBox()
         self.diameter_spin.setRange(0.1, 500.0)
         self.diameter_spin.setDecimals(3)
         self.diameter_spin.setValue(4.0)
         self.diameter_spin.setSuffix(" mm")
-        form.addRow("直径", self.diameter_spin)
+        form.addRow("Diameter", self.diameter_spin)
 
         self.depth_spin = QDoubleSpinBox()
         self.depth_spin.setRange(0.1, 1000.0)
         self.depth_spin.setDecimals(3)
         self.depth_spin.setValue(8.0)
         self.depth_spin.setSuffix(" mm")
-        form.addRow("深さ", self.depth_spin)
+        form.addRow("Depth", self.depth_spin)
 
         self.clearance_spin = QDoubleSpinBox()
         self.clearance_spin.setRange(0.0, 5.0)
@@ -168,7 +168,7 @@ class StableMainWindow(QMainWindow):
         self.clearance_spin.setSingleStep(0.05)
         self.clearance_spin.setValue(0.10)
         self.clearance_spin.setSuffix(" mm")
-        form.addRow("余裕", self.clearance_spin)
+        form.addRow("Clearance", self.clearance_spin)
 
         self.thread_offset_spin = QDoubleSpinBox()
         self.thread_offset_spin.setRange(0.0, 2.0)
@@ -176,17 +176,17 @@ class StableMainWindow(QMainWindow):
         self.thread_offset_spin.setSingleStep(0.05)
         self.thread_offset_spin.setValue(0.10)
         self.thread_offset_spin.setSuffix(" mm / radial")
-        form.addRow("ねじ余裕", self.thread_offset_spin)
+        form.addRow("Thread Clearance", self.thread_offset_spin)
 
-        self.through_check = QCheckBox("貫通")
-        form.addRow("貫通 / 止まり", self.through_check)
+        self.through_check = QCheckBox("Through")
+        form.addRow("Through / Blind", self.through_check)
         outer.addLayout(form)
 
-        self.preview_button = QPushButton("プレビュー")
+        self.preview_button = QPushButton("Preview")
         self.preview_button.clicked.connect(self.preview)
-        self.clear_preview_button = QPushButton("プレビューを消す")
+        self.clear_preview_button = QPushButton("Clear Preview")
         self.clear_preview_button.clicked.connect(lambda: self._js("clearPreview", {}))
-        self.execute_button = QPushButton("実行")
+        self.execute_button = QPushButton("Execute")
         self.execute_button.clicked.connect(self.execute)
         self.undo_button = QPushButton("Undo")
         self.undo_button.clicked.connect(self.undo)
@@ -207,7 +207,7 @@ class StableMainWindow(QMainWindow):
         return panel
 
     def open_file(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, "STLを開く", str(Path.home()), "STL Files (*.stl);;All Files (*.*)")
+        path, _ = QFileDialog.getOpenFileName(self, "Open STL", str(Path.home()), "STL Files (*.stl);;All Files (*.*)")
         if not path:
             return
         try:
@@ -218,48 +218,48 @@ class StableMainWindow(QMainWindow):
             self.undo_stack.clear()
             self._send_mesh(mesh, preserve_camera=False)
             self._update_info()
-            self.log(f"STLを読み込みました: {self.current_path.name}")
+            self.log(f"Loaded STL: {self.current_path.name}")
         except Exception as exc:
-            QMessageBox.critical(self, "読み込み失敗", str(exc))
-            self.log(f"読み込み失敗: {exc}")
+            QMessageBox.critical(self, "Load Failed", str(exc))
+            self.log(f"Load failed: {exc}")
 
     def save_file(self) -> None:
         if self.mesh is None:
-            QMessageBox.warning(self, "保存不可", "保存するモデルがありません。")
+            QMessageBox.warning(self, "Cannot Save", "No model is available to save.")
             return
         default = "edited.stl" if self.current_path is None else f"{self.current_path.stem}_stable.stl"
-        path, _ = QFileDialog.getSaveFileName(self, "STLを保存", default, "STL Files (*.stl)")
+        path, _ = QFileDialog.getSaveFileName(self, "Save STL", default, "STL Files (*.stl)")
         if not path:
             return
         try:
             stable_engine.save_stl(path, self.mesh)
-            self.log(f"STLを保存しました: {path}")
+            self.log(f"Saved STL: {path}")
         except Exception as exc:
-            QMessageBox.critical(self, "保存失敗", str(exc))
-            self.log(f"保存失敗: {exc}")
+            QMessageBox.critical(self, "Save Failed", str(exc))
+            self.log(f"Save failed: {exc}")
 
     def preview(self) -> None:
         if self.mesh is None or self.selected is None:
-            QMessageBox.warning(self, "プレビュー不可", "先にモデル上の穴位置をクリックしてください。")
+            QMessageBox.warning(self, "Cannot Preview", "Click a hole position on the model first.")
             return
         try:
             payload = stable_engine.cutter_payload(self.mesh, self._operation_spec(), preview=True)
             self._js("setPreview", payload)
-            self.log("プレビューを作成しました。")
+            self.log("Preview created.")
         except Exception as exc:
-            QMessageBox.critical(self, "プレビュー失敗", str(exc))
-            self.log(f"プレビュー失敗: {exc}")
+            QMessageBox.critical(self, "Preview Failed", str(exc))
+            self.log(f"Preview failed: {exc}")
 
     def execute(self) -> None:
         if self.mesh is None or self.selected is None:
-            QMessageBox.warning(self, "実行不可", "先にモデル上の穴位置をクリックしてください。")
+            QMessageBox.warning(self, "Cannot Execute", "Click a hole position on the model first.")
             return
         self.undo_stack.append(self.mesh.copy())
         if len(self.undo_stack) > MAX_UNDO_STATES:
             self.undo_stack.pop(0)
         spec = self._operation_spec()
         self._set_busy(True)
-        self.log("manifoldブーリアンを開始しました。")
+        self.log("Started manifold boolean.")
         self.worker_thread = QThread(self)
         self.worker = BooleanWorker(self.mesh.copy(), spec)
         self.worker.moveToThread(self.worker_thread)
@@ -272,13 +272,13 @@ class StableMainWindow(QMainWindow):
 
     def undo(self) -> None:
         if not self.undo_stack:
-            self.log("Undo対象がありません。")
+            self.log("Nothing to undo.")
             return
         self.mesh = self.undo_stack.pop()
         self.selected = None
         self._send_mesh(self.mesh, preserve_camera=True)
         self._update_info()
-        self.log("Undoしました。")
+        self.log("Undo completed.")
 
     @Slot(object, object)
     def _on_boolean_finished(self, result: Any, error: Any) -> None:
@@ -288,21 +288,21 @@ class StableMainWindow(QMainWindow):
         if error:
             if self.undo_stack:
                 self.mesh = self.undo_stack.pop()
-            QMessageBox.critical(self, "加工失敗", str(error))
-            self.log(f"加工失敗: {error}")
+            QMessageBox.critical(self, "Operation Failed", str(error))
+            self.log(f"Operation failed: {error}")
             return
         self.mesh = result.mesh
         self.selected = None
         self._send_mesh(self.mesh, preserve_camera=True)
         self._update_info()
-        self.log(f"穴加工を実行しました: {result.summary.get('engine')}")
+        self.log(f"Hole operation completed: {result.summary.get('engine')}")
         if result.summary.get("fallbackReason"):
             self.log(f"fallback reason: {result.summary.get('fallbackReason')}")
-        self.log(f"三角形数: {result.summary['before']['faces']} -> {result.summary['after']['faces']}")
+        self.log(f"Triangles: {result.summary['before']['faces']} -> {result.summary['after']['faces']}")
 
     def _operation_spec(self) -> dict[str, Any]:
         if self.selected is None:
-            raise ValueError("クリック位置がありません。")
+            raise ValueError("No click position is selected.")
         hole_type = self.hole_type.currentData()
         return {
             "holeType": hole_type,
@@ -322,7 +322,7 @@ class StableMainWindow(QMainWindow):
         point = pick["point"]
         normal = pick["normal"]
         self.log(
-            "クリック位置: "
+            "Click position: "
             f"X={point[0]:.3f}, Y={point[1]:.3f}, Z={point[2]:.3f}, "
             f"normal=({normal[0]:.3f}, {normal[1]:.3f}, {normal[2]:.3f})"
         )
@@ -333,7 +333,7 @@ class StableMainWindow(QMainWindow):
         payload["preserveCamera"] = preserve_camera
         self._js("setMesh", payload)
         if payload.get("reduced"):
-            self.log("表示用に軽量化しました。加工と保存は元メッシュで行います。")
+            self.log("Display mesh was simplified. Processing and saving still use the original mesh.")
 
     def _js(self, function_name: str, payload: dict[str, Any]) -> None:
         script = f"window.{function_name}({json.dumps(payload, ensure_ascii=False)});"
@@ -365,7 +365,7 @@ class StableMainWindow(QMainWindow):
 
     def _update_info(self) -> None:
         if self.mesh is None:
-            self.info_label.setText("STLを開いてください。")
+            self.info_label.setText("Open an STL file.")
             return
         summary = stable_engine.mesh_summary(self.mesh)
         name = "-" if self.current_path is None else self.current_path.name
@@ -374,12 +374,12 @@ class StableMainWindow(QMainWindow):
         if self.selected:
             p = self.selected["point"]
             n = self.selected["normal"]
-            selected = f"\nクリック: X={p[0]:.3f}, Y={p[1]:.3f}, Z={p[2]:.3f}\n法線: NX={n[0]:.3f}, NY={n[1]:.3f}, NZ={n[2]:.3f}"
+            selected = f"\nClick: X={p[0]:.3f}, Y={p[1]:.3f}, Z={p[2]:.3f}\nNormal: NX={n[0]:.3f}, NY={n[1]:.3f}, NZ={n[2]:.3f}"
         self.info_label.setText(
-            f"ファイル名: {name}\n"
-            f"三角形数: {summary['faces']}\n"
-            f"頂点数: {summary['vertices']}\n"
-            f"サイズ: {ext[0]:.3f} x {ext[1]:.3f} x {ext[2]:.3f} mm\n"
+            f"File: {name}\n"
+            f"Triangles: {summary['faces']}\n"
+            f"Vertices: {summary['vertices']}\n"
+            f"Size: {ext[0]:.3f} x {ext[1]:.3f} x {ext[2]:.3f} mm\n"
             f"watertight: {summary['watertight']}{selected}"
         )
 
@@ -470,14 +470,14 @@ WEBGL_HTML = r"""
 </head>
 <body>
 <canvas id="gl"></canvas>
-<div id="hud">STLを開いてください</div>
+<div id="hud">Open an STL file</div>
 <script>
 let bridge = null;
 
 const canvas = document.getElementById('gl');
 const hud = document.getElementById('hud');
 const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
-if (!gl) hud.textContent = 'WebGLを初期化できません';
+if (!gl) hud.textContent = 'Could not initialize WebGL';
 
 let model = emptyMesh();
 let preview = emptyMesh();
@@ -525,7 +525,7 @@ function setMesh(payload){
   boundsCenter = [(s.bounds[0][0]+s.bounds[1][0])/2, (s.bounds[0][1]+s.bounds[1][1])/2, (s.bounds[0][2]+s.bounds[1][2])/2];
   boundsDiag = Math.max(1, s.diag || 1);
   if(!payload.preserveCamera){ target = boundsCenter.slice(); distance = boundsDiag * 1.45; yaw = 0.7; pitch = -0.35; }
-  hud.textContent = `triangles: ${payload.triangleCount}/${payload.sourceTriangleCount}` + (payload.reduced ? '\n表示用メッシュを軽量化中' : '');
+  hud.textContent = `triangles: ${payload.triangleCount}/${payload.sourceTriangleCount}` + (payload.reduced ? '\ndisplay mesh simplified' : '');
   render();
   requestAnimationFrame(render);
   setTimeout(render, 80);

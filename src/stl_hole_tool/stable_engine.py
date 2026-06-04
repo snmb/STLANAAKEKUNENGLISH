@@ -47,7 +47,7 @@ def load_stl(path: str | Path) -> trimesh.Trimesh:
     loaded = trimesh.load_mesh(str(path), force="mesh", process=False)
     mesh = _as_mesh(loaded)
     if len(mesh.faces) == 0:
-        raise ValueError("STLに三角形がありません。")
+        raise ValueError("The STL contains no triangles.")
     return _repair_mesh(mesh, fill=True)
 
 
@@ -117,7 +117,7 @@ def apply_hole_in_process(mesh: trimesh.Trimesh, spec: dict[str, Any], timeout_s
         process.join(2.0)
         if process.is_alive():
             process.kill()
-        raise TimeoutError(f"ブーリアンが {timeout_seconds:.0f} 秒でタイムアウトしました。") from exc
+        raise TimeoutError(f"Boolean operation timed out after {timeout_seconds:.0f} seconds.") from exc
     finally:
         process.join(2.0)
 
@@ -145,7 +145,7 @@ def apply_hole(mesh: trimesh.Trimesh, spec: dict[str, Any]) -> StableBooleanResu
         engine = "fallback.local-sdf"
     after = mesh_summary(result)
     if len(result.faces) == 0:
-        raise RuntimeError("加工後メッシュが空になったためロールバックしました。")
+        raise RuntimeError("The processed mesh became empty, so the operation was rolled back.")
     return StableBooleanResult(
         result,
         {
@@ -160,8 +160,8 @@ def apply_hole(mesh: trimesh.Trimesh, spec: dict[str, Any]) -> StableBooleanResu
 
 def build_cutter(mesh: trimesh.Trimesh, spec: dict[str, Any], preview: bool = False) -> tuple[trimesh.Trimesh, dict[str, Any]]:
     hole_type = str(spec.get("holeType", "round"))
-    point = _vec(spec.get("point"), "クリック位置")
-    normal = _safe_unit(_vec(spec.get("normal"), "法線"), np.array([0.0, 0.0, 1.0]))
+    point = _vec(spec.get("point"), "click position")
+    normal = _safe_unit(_vec(spec.get("normal"), "normal"), np.array([0.0, 0.0, 1.0]))
     axis = _safe_unit(-normal, np.array([0.0, 0.0, -1.0]))
     through = bool(spec.get("through", False))
     clearance = float(spec.get("clearance", 0.0))
@@ -175,7 +175,7 @@ def build_cutter(mesh: trimesh.Trimesh, spec: dict[str, Any], preview: bool = Fa
         depth = max(0.01, float(spec.get("depth", default_depth)))
         radius = flat_to_flat / sqrt(3.0)
         sections = 6
-        label = f"{size} 六角ナットポケット"
+        label = f"{size} hex nut pocket"
         cutter = _cylinder_cutter(point, axis, radius, depth, diag, through, sections, rotate_degrees=30.0)
         summary = {"type": hole_type, "label": label, "flatToFlat": flat_to_flat, "depth": depth, "sections": sections}
     elif hole_type == "metric-thread":
@@ -185,20 +185,20 @@ def build_cutter(mesh: trimesh.Trimesh, spec: dict[str, Any], preview: bool = Fa
         if preview:
             radius = max(0.05, major / 2.0 + radial)
             cutter = _cylinder_cutter(point, axis, radius, depth, diag, through, 48)
-            summary = {"type": hole_type, "label": f"{size} ねじ穴プレビュー", "major": major, "pitch": pitch, "radialOffset": radial, "preview": "simple-cylinder"}
+            summary = {"type": hole_type, "label": f"{size} thread preview", "major": major, "pitch": pitch, "radialOffset": radial, "preview": "simple-cylinder"}
         else:
             length, center = _feature_length_center(point, axis, depth, diag, major, through)
             cutter = _thread_cutter(size, length, radial)
             cutter.apply_transform(_orient_transform(center, axis))
-            summary = {"type": hole_type, "label": f"{size} ねじ穴", "major": major, "pitch": pitch, "radialOffset": radial, "length": length}
+            summary = {"type": hole_type, "label": f"{size} thread hole", "major": major, "pitch": pitch, "radialOffset": radial, "length": length}
     elif hole_type == "magnet":
         diameter = max(0.1, float(spec.get("diameter", 6.0)) + clearance)
         cutter = _cylinder_cutter(point, axis, diameter / 2.0, depth, diag, through, 72)
-        summary = {"type": hole_type, "label": "マグネットポケット", "diameter": diameter, "depth": depth}
+        summary = {"type": hole_type, "label": "magnet pocket", "diameter": diameter, "depth": depth}
     else:
         diameter = max(0.1, float(spec.get("diameter", 4.0)) + clearance)
         cutter = _cylinder_cutter(point, axis, diameter / 2.0, depth, diag, through, 72)
-        summary = {"type": "round", "label": "丸穴", "diameter": diameter, "depth": depth}
+        summary = {"type": "round", "label": "round hole", "diameter": diameter, "depth": depth}
     return _repair_mesh(cutter, fill=False), summary
 
 
@@ -224,8 +224,8 @@ def _fallback_local_clip(mesh: trimesh.Trimesh, spec: dict[str, Any]) -> trimesh
     from .engine import HoleSpec, apply_hole as apply_local_hole
     from .mesh import Mesh
 
-    point = _vec(spec.get("point"), "クリック位置")
-    normal = _safe_unit(_vec(spec.get("normal"), "法線"), np.array([0.0, 0.0, 1.0]))
+    point = _vec(spec.get("point"), "click position")
+    normal = _safe_unit(_vec(spec.get("normal"), "normal"), np.array([0.0, 0.0, 1.0]))
     axis = -normal
     hole_type = str(spec.get("holeType", "round"))
     local_type = {
@@ -274,7 +274,7 @@ def _as_mesh(value: Any) -> trimesh.Trimesh:
         return trimesh.util.concatenate(meshes)
     if isinstance(value, trimesh.Trimesh):
         return value
-    raise TypeError("メッシュとして読み込めませんでした。")
+    raise TypeError("The file could not be loaded as a mesh.")
 
 
 def _repair_mesh(mesh: trimesh.Trimesh, fill: bool) -> trimesh.Trimesh:
@@ -399,7 +399,7 @@ def _orient_transform(center: np.ndarray, axis: np.ndarray) -> np.ndarray:
 def _vec(value: Any, label: str) -> np.ndarray:
     arr = np.asarray(value, dtype=float).reshape(-1)
     if len(arr) != 3 or not np.all(np.isfinite(arr)):
-        raise ValueError(f"{label}が不正です。")
+        raise ValueError(f"{label} is invalid.")
     return arr
 
 
