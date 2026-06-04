@@ -1,0 +1,13 @@
+{
+  "_note": "Seed Unified thread data for MVP. Internal processing converts inch dimensions to mm.",
+  "#2-56 UNC": {"standard": "ASME B1.1 Unified Inch Screw Threads", "series": "UNC", "major_diameter_in": 0.086, "tpi": 56, "default_internal_class": "2B"},
+  "#4-40 UNC": {"standard": "ASME B1.1 Unified Inch Screw Threads", "series": "UNC", "major_diameter_in": 0.112, "tpi": 40, "default_internal_class": "2B"},
+  "#6-32 UNC": {"standard": "ASME B1.1 Unified Inch Screw Threads", "series": "UNC", "major_diameter_in": 0.138, "tpi": 32, "default_internal_class": "2B"},
+  "#8-32 UNC": {"standard": "ASME B1.1 Unified Inch Screw Threads", "series": "UNC", "major_diameter_in": 0.164, "tpi": 32, "default_internal_class": "2B"},
+  "#10-24 UNC": {"standard": "ASME B1.1 Unified Inch Screw Threads", "series": "UNC", "major_diameter_in": 0.190, "tpi": 24, "default_internal_class": "2B"},
+  "#10-32 UNF": {"standard": "ASME B1.1 Unified Inch Screw Threads", "series": "UNF", "major_diameter_in": 0.190, "tpi": 32, "default_internal_class": "2B"},
+  "1/4-20 UNC": {"standard": "ASME B1.1 Unified Inch Screw Threads", "series": "UNC", "major_diameter_in": 0.250, "tpi": 20, "default_internal_class": "2B"},
+  "1/4-28 UNF": {"standard": "ASME B1.1 Unified Inch Screw Threads", "series": "UNF", "major_diameter_in": 0.250, "tpi": 28, "default_internal_class": "2B"},
+  "5/16-18 UNC": {"standard": "ASME B1.1 Unified Inch Screw Threads", "series": "UNC", "major_diameter_in": 0.3125, "tpi": 18, "default_internal_class": "2B"},
+  "3/8-16 UNC": {"standard": "ASME B1.1 Unified Inch Screw Threads", "series": "UNC", "major_diameter_in": 0.375, "tpi": 16, "default_internal_class": "2B"}
+}

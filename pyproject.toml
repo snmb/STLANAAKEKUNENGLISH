@@ -1,0 +1,22 @@
+[project]
+name = "stl-hole-tool"
+version = "0.0.2"
+description = "CLI MVP for adding printable holes and pockets to STL meshes."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24"
+]
+
+[project.scripts]
+stl-hole-tool = "stl_hole_tool.cli:main"
+stl-hole-tool-gui = "stl_hole_tool.gui.app:main"
+
+[project.optional-dependencies]
+gui = [
+  "PySide6>=6.7",
+  "pyinstaller>=6.0"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

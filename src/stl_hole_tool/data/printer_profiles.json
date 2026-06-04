@@ -1,0 +1,15 @@
+{
+  "_note": "Starter offsets for 3D printing. Tune per printer, material, slicer, and orientation.",
+  "FDM_default": {
+    "hole_clearance_mm": 0.2,
+    "thread_radial_offset_mm": 0.15,
+    "nut_pocket_clearance_mm": 0.25,
+    "magnet_clearance_mm": 0.1
+  },
+  "Resin_default": {
+    "hole_clearance_mm": 0.1,
+    "thread_radial_offset_mm": 0.05,
+    "nut_pocket_clearance_mm": 0.15,
+    "magnet_clearance_mm": 0.05
+  }
+}

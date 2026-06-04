@@ -1,0 +1,15 @@
+{
+  "_note": "Seed close-clearance values for printed prototypes. Replace with verified fit tables for production.",
+  "M1": {"diameter_mm": 1.2},
+  "M1.2": {"diameter_mm": 1.4},
+  "M1.4": {"diameter_mm": 1.6},
+  "M1.6": {"diameter_mm": 1.8},
+  "M2": {"diameter_mm": 2.2},
+  "M2.5": {"diameter_mm": 2.7},
+  "M3": {"diameter_mm": 3.2},
+  "M4": {"diameter_mm": 4.3},
+  "M5": {"diameter_mm": 5.3},
+  "M6": {"diameter_mm": 6.4},
+  "M8": {"diameter_mm": 8.4},
+  "M10": {"diameter_mm": 10.5}
+}

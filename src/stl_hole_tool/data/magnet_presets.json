@@ -1,0 +1,8 @@
+{
+  "_note": "Common round magnet pocket presets. Diameter and depth remain user-editable.",
+  "3x1mm": {"diameter_mm": 3.0, "depth_mm": 1.0},
+  "5x2mm": {"diameter_mm": 5.0, "depth_mm": 2.0},
+  "6x2mm": {"diameter_mm": 6.0, "depth_mm": 2.0},
+  "8x3mm": {"diameter_mm": 8.0, "depth_mm": 3.0},
+  "10x3mm": {"diameter_mm": 10.0, "depth_mm": 3.0}
+}

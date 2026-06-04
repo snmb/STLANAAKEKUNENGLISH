@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+
+# Build artifacts
+build/
+dist/
+*.spec.bak
+
+# PyInstaller / generated outputs
+*.log
+*.tmp
+work/
+test_renders/
+
+# Local test/export files
+*.stl
+*.STL
+*.obj
+*.3mf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
